@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bir Mektup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="grain"></div>
+  </div>
+
+  <main class="stage">
+    <p class="hint" id="hint">Zarfı açmak için dokun</p>
+
+    <button
+      class="envelope-btn"
+      id="envelopeBtn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="letter"
+      aria-label="Zarfı aç"
+    >
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter" id="letter" aria-hidden="true">
+          <article class="letter-sheet" id="letterContent">
+            <time class="letter-date" datetime="2026-07-25">25 Temmuz 2026</time>
+            <p class="letter-greeting">Zehram,</p>
+            <p>
+              Bu mektubu yazarken fark ettim ki sana olan sevgimi birkaç
+              cümleyle anlatmak hiç kolay değil. Çünkü ben seni sadece güzel
+              anlarımız için sevmedim. Seni, birlikte güldüğümüz kadar
+              tartıştığımız, birbirimizi anlamaya çalışırken bazen yorulduğumuz
+              ama yine de birbirimizden vazgeçmek istemediğimiz için de sevdim.
+            </p>
+            <p>
+              Sen hayatıma girdiğinden beri birçok şeye farklı bakmaya
+              başladım. Senin düşünme şeklin, değerlerine bağlı oluşun, işine
+              olan emeğin ve en önemlisi karakterin bana her geçen gün seni
+              biraz daha tanıma isteği verdi. Bazen aynı noktaya farklı
+              yerlerden baktık, bazen birbirimizi kırdık. Ama hiçbir zaman
+              içimdeki "iyi ki seni tanımışım" düşüncesi değişmedi.
+            </p>
+            <p>
+              Konuşmalarımıza dönüp baktığımda en çok dikkatimi çeken şey şu
+              oldu: Aslında ikimiz de aynı şeyi istiyormuşuz. Birbirimizi
+              kaybetmemek. Bazen bunu yanlış cümlelerle anlattık, bazen
+              kırgınlıklarımız sevgimizin önüne geçti. Ama ne zaman birimiz
+              üzülse, diğerimiz o kırgınlığı onarmaya çalıştı. Belki de
+              sevginin en gerçek hâli tam olarak budur.
+            </p>
+            <p>
+              Seni tarif edebilecek en doğru kelime belki de şu: Şansım . Hayatıma iyi ki dokundun. 
+              İyi ki seni tanıdım, iyi ki kalbimde sana ait bir yer oluştu. 
+              Bunun için her zaman Allah'a şükredeceğim. 
+              Eğer bu hayatta bana "En gerçek hissettiğin duygu neydi?" diye sorarlarsa, 
+              hiç düşünmeden "Zehra'yı sevmek." derim.
+            </p>
+            <p>
+              Ben geleceği düşündüğümde yanımda sadece sevdiğim bir kadını
+              değil, birlikte güçleneceğim, birbirimizi tamamlayacağımız, iyi
+              günde de zor günde de omuz omuza duracağımız bir hayat arkadaşı
+              görüyorum. Seninle kurduğum hayaller; gösterişli oldukları için
+              değil, içinde sen olduğun için güzel geliyor bana.
+            </p>
+            <p>
+              Belki her zaman doğru cümleyi kuramadım, belki seni istemeden
+              kırdığım anlar oldu. Bunun pişmanlığını hep taşıdım. Ama şunu
+              bilmeni isterim ki sana duyduğum sevgi hiçbir zaman anlık bir
+              heves olmadı. Seni tanıdıkça büyüyen, sana saygı duydukça
+              derinleşen ve seni kaybetme ihtimalini düşündükçe kıymetini daha
+              çok anladığım bir sevgi oldu.
+            </p>
+            <p>
+              İyi ki yollarımız kesişti. Hayat beni nereye götürürse götürsün,
+              kalbimde her zaman sana ayrılmış çok özel bir yer olacak. Ve eğer
+              bir gün dönüp bu mektubu tekrar okursan, bil ki burada yazan her
+              kelime, seni gerçekten seven bir kalbin en samimi hisleridir.
+            </p>
+            <p class="letter-closing">
+              Seni çok seviyorum.<br />
+              <span class="signature">Yusuf Salih BAKIRCI</span>
+            </p>
+          </article>
+        </div>
+        <div class="envelope-front">
+          <div class="envelope-pocket"></div>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal" aria-hidden="true">
+          <span></span>
+        </div>
+      </div>
+    </button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
