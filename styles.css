@@ -255,8 +255,8 @@ body {
 }
 
 .letter-sheet {
-  width: 600px;
-  height: 300px;
+  width: 400px ;
+  height: 600px;
   max-width: calc(100vw - 2rem);
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
@@ -304,6 +304,7 @@ body {
 .letter-greeting {
   font-style: italic;
   color: var(--ink-soft);
+  font-weight: bolder;
 }
 
 .letter-closing {
@@ -349,12 +350,12 @@ body {
   }
 }
 
-@media (max-width: 640px) {
+/* @media (max-width: 640px) {
   .letter-sheet {
     width: min(600px, calc(100vw - 2rem));
     height: 300px;
   }
-}
+} */
 
 @media (prefers-reduced-motion: reduce) {
   .glow,
