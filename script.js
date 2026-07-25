@@ -4,8 +4,15 @@ const letter = document.getElementById("letter");
 const letterSheet = document.getElementById("letterContent");
 const hint = document.getElementById("hint");
 
+const YOUTUBE_VIDEO_ID = "T1bDNsX6_lA";
+const MUSIC_END_SEC = 64; // 1:04
+
 let isOpen = false;
 let isAnimating = false;
+let ytPlayer = null;
+let musicStarted = false;
+let musicStopped = false;
+let musicWatchTimer = null;
 
 function setOpen(open) {
   if (isAnimating || open === isOpen) return;
@@ -52,6 +59,98 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && isOpen) {
     setOpen(false);
   }
+});
+
+function stopMusic() {
+  if (musicStopped) return;
+  musicStopped = true;
+
+  if (musicWatchTimer) {
+    window.clearInterval(musicWatchTimer);
+    musicWatchTimer = null;
+  }
+
+  try {
+    ytPlayer?.pauseVideo();
+    ytPlayer?.stopVideo();
+  } catch (_) {
+    /* ignore */
+  }
+}
+
+function watchMusicProgress() {
+  if (musicWatchTimer || musicStopped || !ytPlayer) return;
+
+  musicWatchTimer = window.setInterval(() => {
+    try {
+      const current = ytPlayer.getCurrentTime?.() ?? 0;
+      if (current >= MUSIC_END_SEC) {
+        stopMusic();
+      }
+    } catch (_) {
+      /* ignore */
+    }
+  }, 250);
+}
+
+function startMusic() {
+  if (musicStopped || !ytPlayer) return;
+
+  try {
+    ytPlayer.unMute?.();
+    ytPlayer.setVolume?.(100);
+    ytPlayer.playVideo();
+  } catch (_) {
+    /* ignore — tarayıcı otomatik sesi engelleyebilir */
+  }
+}
+
+function onPlayerReady() {
+  startMusic();
+}
+
+function onPlayerStateChange(event) {
+  // 1 = PLAYING
+  if (event.data === 1 && !musicStarted) {
+    musicStarted = true;
+    watchMusicProgress();
+  }
+
+  // 0 = ENDED (end param veya video bitti)
+  if (event.data === 0) {
+    stopMusic();
+  }
+}
+
+window.onYouTubeIframeAPIReady = function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player("youtube-player", {
+    width: 320,
+    height: 180,
+    videoId: YOUTUBE_VIDEO_ID,
+    playerVars: {
+      autoplay: 1,
+      controls: 0,
+      disablekb: 1,
+      fs: 0,
+      modestbranding: 1,
+      playsinline: 1,
+      rel: 0,
+      start: 0,
+      end: MUSIC_END_SEC,
+    },
+    events: {
+      onReady: onPlayerReady,
+      onStateChange: onPlayerStateChange,
+    },
+  });
+};
+
+document.addEventListener("pointerdown", () => {
+  if (!musicStopped) startMusic();
+});
+
+document.addEventListener("keydown", () => {
+  if (!musicStopped) startMusic();
 });
 
 window.setLetterContent = function setLetterContent({
